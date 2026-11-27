@@ -18,8 +18,8 @@ Cada lección parte de datos de repositorios públicos, con su acceso y su forma
 
 ## Estado de las lecciones
 
-- **Lista:** lección 01.
-- **En preparación:** lecciones 02 a 14.
+- **Lista:** lecciones 01 y 02.
+- **En preparación:** lecciones 03 a 14.
 
 ## Sin supercomputadora: cómo trabajar
 
@@ -62,9 +62,9 @@ Qué es un ensamblaje, qué es un contig, qué miden QUAST, N50, NGA50, LGA50 y 
 
 Al terminar, el alumno sabrá leer una tabla de QUAST, calcular cuántas veces es mayor el N50 de un ensamblador que el de otro y cuánto cae el N50 al medirlo contra el genoma de referencia, y comparar ensambladores con gráficos.
 
-### 02. Control de calidad: FastQC y Trim Galore — En preparación
+### 02. Control de calidad: FastQC y Trim Galore — Lista
 
-Control de calidad con FastQC, qué se mira en un reporte (calidad por base, contenido de GC, adaptadores) y limpieza de lecturas con Trim Galore. Se usan las lecturas públicas de GAGE-B (SRA043447, SRA037376, SRR522244).
+Control de calidad con FastQC, qué se mira en un reporte (calidad por base, calidad por lectura, contenido de GC, contenido por base, adaptadores) y limpieza de lecturas con Trim Galore. Se usan las primeras 2,000 lecturas R1 de SRR315382 (Mycobacteroides abscessus, GAGE-B), con el reporte real de FastQC 0.12.1 incluido; la calidad media por base se calcula en R desde el FASTQ y coincide con la de FastQC. Después de limpiar con las reglas de Trim Galore (adaptador, calidad menor que 20 en el extremo 3', longitud mínima de 36 pb) se conservan 1,991 de 2,000 lecturas y la calidad media sube de 34.96 a 36.06.
 
 Al terminar, el alumno sabrá leer un reporte de FastQC y limpiar lecturas antes de ensamblar.
 
@@ -165,3 +165,4 @@ Al terminar las 14 lecciones, el alumno podrá:
 - Anotar un genoma: usar Funannotate, Prokka y eggNOG-mapper, y buscar genes candidatos por homología.
 - Construir y usar bases de datos locales: crear bases con makeblastdb y Diamond, y buscar en ellas genes y rutas.
 - Trabajar con KEGG: asignar KO con KAAS, reconstruir mapas con KEGG Mapper y dibujarlos con pathview en R.
+

@@ -33,7 +33,7 @@ No se necesita experiencia previa en genómica. Se necesita una computadora con 
 - R (versión 4.3 o posterior) y RStudio, o la terminal con Rscript.
 - Paquetes de R: ggplot2, dplyr, readr, scales y tidyr. Se instalan con:
   `install.packages(c("ggplot2", "dplyr", "readr", "scales", "tidyr"))`
-- Para las lecciones que usan herramientas de línea de comandos (FastQC, Trim Galore, ensambladores, QUAST, BUSCO, fastANI, BLAST+, Diamond, KAAS), se recomienda instalarlas con conda en un ambiente aparte. Cada lección indica qué herramienta usa y cómo se instala. Los análisis de ejemplo de las lecciones 01 a 03 se pueden seguir solo con R y los CSV de cada lección.
+- Para las lecciones que usan herramientas de línea de comandos (FastQC, Trim Galore, ensambladores, QUAST, BUSCO, fastANI, BLAST+, Diamond, KAAS), se recomienda instalarlas con conda en un ambiente aparte. Cada lección indica qué herramienta usa y cómo se instala. Los análisis de ejemplo de las lecciones 01 y 02 se pueden seguir solo con R y los archivos de datos de cada lección.
 
 ## Sin supercomputadora
 
@@ -47,7 +47,7 @@ Las lecciones se siguen en orden, de la 01 a la 14, porque cada una usa lo apren
 
 ### Organización de cada lección
 
-Cada lección es un script `.R` con su nombre y su número, por ejemplo `01-de-lecturas-a-ensamblaje.R`. Junto al script van los archivos CSV con los datos de ejemplo de esa lección, por ejemplo `datos_quast.csv`.
+Cada lección es un script `.R` con su nombre y su número, por ejemplo `01-de-lecturas-a-ensamblaje.R`. Junto al script van los archivos con los datos de ejemplo de esa lección, por ejemplo `datos_quast.csv` y `lecturas_ejemplo_R1.fastq`.
 
 El script se corre completo en RStudio (botón Source) o desde la terminal con:
 
@@ -81,5 +81,5 @@ Dos temas se enseñan aquí, en un solo lugar, para no repetirlos en los tres cu
 
 ## Estado de las lecciones
 
-- **Lista:** lección 01.
-- **En preparación:** lecciones 02 a 14.
+- **Lista:** lecciones 01 y 02.
+- **En preparación:** lecciones 03 a 14.
