@@ -185,15 +185,40 @@ cat("Más errores de ensamblaje:",
 # --------------------------------------------------------------------------
 # 5. Paleta y tema
 # --------------------------------------------------------------------------
-# Paleta Okabe-Ito (compatible con visión de color deficiente).
-col_ensamblador <- "#0072B2"
+# Paleta EVA-01 (Publication Light) + acentos de contraste EVA-02.
+eva_control <- "#90EE90"
+eva_purpura <- "#8E7CC3"
+eva_magenta <- "#FF1493"
+eva_violeta <- "#5E4396"
+eva_lavanda <- "#C5B4E3"
+eva_ambar   <- "#FF9F1C"
+eva_gris    <- "#BDBDBD"
+eva_rojo02  <- "#E63946"
+eva_naranja <- "#FF6B00"
+eva_tinta   <- "#1A1A1A"
+eva_subtxt  <- "#4A4A4A"
 
-# Tema común: sin título dentro de la imagen, títulos de ejes en negrita.
-tema_fig <- theme_minimal(base_size = 12) +
+col_ensamblador <- eva_purpura
+
+# Tema común de publicación: marco negro nítido, cuadrícula mayor punteada,
+# sin cuadrícula menor, títulos centrados y títulos de ejes en negrita.
+tema_publicacion <- theme_minimal(base_size = 12) +
   theme(
-    axis.title = element_text(face = "bold"),
-    axis.text = element_text(size = 11),
-    panel.grid.minor = element_blank()
+    plot.title = element_text(face = "bold", size = 13, hjust = 0.5, color = eva_tinta),
+    plot.subtitle = element_text(size = 10.5, hjust = 0.5, color = eva_subtxt),
+    plot.title.position = "plot",
+    axis.title = element_text(face = "bold", size = 12, color = eva_tinta),
+    axis.text = element_text(size = 10.5, color = eva_tinta),
+    axis.ticks = element_line(color = eva_tinta, linewidth = 0.5),
+    panel.border = element_rect(color = eva_tinta, fill = NA, linewidth = 0.7),
+    panel.grid.major = element_line(color = "gray84", linetype = "dotted", linewidth = 0.45),
+    panel.grid.minor = element_blank(),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.position = "bottom",
+    legend.title = element_text(face = "bold", size = 11, color = eva_tinta),
+    legend.text = element_text(size = 10.5, color = eva_tinta),
+    plot.margin = margin(10, 14, 10, 10)
   )
 
 # Ordenar los ensambladores de mayor a menor N50 para los gráficos.
@@ -207,14 +232,20 @@ quast$ensamblador <- factor(quast$ensamblador,
 # El eje horizontal es el ensamblador, ordenado de mayor a menor N50, y
 # el eje vertical es el número de contigs de 500 pares de bases o más.
 p1 <- ggplot(quast, aes(x = ensamblador, y = contigs_500)) +
-  geom_col(fill = col_ensamblador) +
-  geom_text(aes(label = comma(contigs_500)), vjust = -0.4, size = 3.5) +
-  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
-  labs(x = NULL, y = "Contigs (>= 500 bp)") +
-  tema_fig +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  geom_col(fill = col_ensamblador, color = eva_tinta, linewidth = 0.35, width = 0.68) +
+  geom_text(aes(label = comma(contigs_500)), vjust = -0.45, size = 3.5,
+            color = eva_tinta, fontface = "bold") +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.14))) +
+  labs(
+    title = "Número de contigs ensamblados por programa (GAGE-B)",
+    subtitle = "Promedio de tres genomas bacterianos evaluados con QUAST (contigs \u2265 500 pb)",
+    x = NULL,
+    y = "Contigs (\u2265 500 pb)"
+  ) +
+  tema_publicacion +
+  theme(axis.text.x = element_text(size = 9.5, color = eva_tinta))
 
-ggsave("figura1_contigs.png", p1, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura1_contigs.png", p1, width = 9.5, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 1 muestra cuántos contigs de 500 pares de bases o más produce
@@ -234,14 +265,20 @@ ggsave("figura1_contigs.png", p1, width = 9, height = 5, dpi = 300, bg = "white"
 # El eje horizontal es el ensamblador, ordenado de mayor a menor N50, y
 # el eje vertical es el N50 en miles de pares de bases (kbp).
 p2 <- ggplot(quast, aes(x = ensamblador, y = n50_kbp)) +
-  geom_col(fill = col_ensamblador) +
-  geom_text(aes(label = comma(n50_kbp)), vjust = -0.4, size = 3.5) +
-  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
-  labs(x = NULL, y = "N50 (kbp)") +
-  tema_fig +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  geom_col(fill = col_ensamblador, color = eva_tinta, linewidth = 0.35, width = 0.68) +
+  geom_text(aes(label = comma(n50_kbp)), vjust = -0.45, size = 3.5,
+            color = eva_tinta, fontface = "bold") +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.14))) +
+  labs(
+    title = "Continuidad del ensamblaje (N50) por programa (GAGE-B)",
+    subtitle = "Ensambladores ordenados de mayor a menor N50 promedio (QUAST)",
+    x = NULL,
+    y = "N50 (kbp)"
+  ) +
+  tema_publicacion +
+  theme(axis.text.x = element_text(size = 9.5, color = eva_tinta))
 
-ggsave("figura2_n50.png", p2, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura2_n50.png", p2, width = 9.5, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 2 muestra el N50 de cada ensamblador. El eje horizontal es el

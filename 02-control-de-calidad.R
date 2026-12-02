@@ -416,16 +416,41 @@ write_csv(calidad_antes_despues, "datos_calidad_base.csv")
 # --------------------------------------------------------------------------
 # 9. Paleta y tema
 # --------------------------------------------------------------------------
-# Paleta Okabe-Ito (compatible con visión de color deficiente).
-col_antes <- "#0072B2"
-col_despues <- "#E69F00"
+# Paleta EVA-01 (Publication Light) + acentos de contraste EVA-02.
+eva_control <- "#90EE90"
+eva_purpura <- "#8E7CC3"
+eva_magenta <- "#FF1493"
+eva_violeta <- "#5E4396"
+eva_lavanda <- "#C5B4E3"
+eva_ambar   <- "#FF9F1C"
+eva_gris    <- "#BDBDBD"
+eva_rojo02  <- "#E63946"
+eva_naranja <- "#FF6B00"
+eva_tinta   <- "#1A1A1A"
+eva_subtxt  <- "#4A4A4A"
 
-# Tema común: sin título dentro de la imagen, títulos de ejes en negrita.
-tema_fig <- theme_minimal(base_size = 12) +
+col_antes   <- eva_rojo02
+col_despues <- eva_purpura
+
+# Tema común de publicación: marco negro nítido, cuadrícula mayor punteada,
+# sin cuadrícula menor, títulos centrados y títulos de ejes en negrita.
+tema_publicacion <- theme_minimal(base_size = 12) +
   theme(
-    axis.title = element_text(face = "bold"),
-    axis.text = element_text(size = 11),
-    panel.grid.minor = element_blank()
+    plot.title = element_text(face = "bold", size = 13, hjust = 0.5, color = eva_tinta),
+    plot.subtitle = element_text(size = 10.5, hjust = 0.5, color = eva_subtxt),
+    plot.title.position = "plot",
+    axis.title = element_text(face = "bold", size = 12, color = eva_tinta),
+    axis.text = element_text(size = 11, color = eva_tinta),
+    axis.ticks = element_line(color = eva_tinta, linewidth = 0.5),
+    panel.border = element_rect(color = eva_tinta, fill = NA, linewidth = 0.7),
+    panel.grid.major = element_line(color = "gray84", linetype = "dotted", linewidth = 0.45),
+    panel.grid.minor = element_blank(),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.position = "bottom",
+    legend.title = element_text(face = "bold", size = 11, color = eva_tinta),
+    legend.text = element_text(size = 11, color = eva_tinta),
+    plot.margin = margin(10, 14, 10, 10)
   )
 
 # --------------------------------------------------------------------------
@@ -436,16 +461,24 @@ tema_fig <- theme_minimal(base_size = 12) +
 # sin unidades: Q30 significa 1 error por cada 1,000 bases y Q20
 # significa 1 error por cada 100 bases.
 p1 <- ggplot(calidad_base, aes(x = posicion, y = media)) +
-  geom_line(color = col_antes, linewidth = 1) +
-  geom_point(color = col_antes, size = 1.5) +
-  geom_hline(yintercept = 30, linetype = "dashed", color = "grey40") +
-  geom_hline(yintercept = 20, linetype = "dashed", color = "grey40") +
-  annotate("text", x = 95, y = 31, label = "Q30", size = 3.5) +
-  annotate("text", x = 95, y = 21, label = "Q20", size = 3.5) +
-  labs(x = "Posición en la lectura (pb)", y = "Calidad media Phred") +
-  tema_fig
+  geom_hline(yintercept = 30, linetype = "dashed", color = eva_violeta, linewidth = 0.65) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = eva_naranja, linewidth = 0.65) +
+  geom_line(color = eva_purpura, linewidth = 1.05) +
+  geom_point(shape = 21, fill = eva_purpura, color = eva_tinta, size = 2.1, stroke = 0.45) +
+  annotate("text", x = 97, y = 30.8, label = "Q30", size = 3.5, hjust = 1,
+           fontface = "bold", color = eva_violeta) +
+  annotate("text", x = 97, y = 20.8, label = "Q20", size = 3.5, hjust = 1,
+           fontface = "bold", color = eva_naranja) +
+  scale_y_continuous(limits = c(18, 40), expand = expansion(mult = c(0.02, 0.04))) +
+  labs(
+    title = expression(bold("Calidad media por base antes de limpiar (") * bolditalic("M. abscessus") * bold(")")),
+    subtitle = expression("Corrida SRR315382 (GAGE-B), " * italic("n") * " = 2,000 lecturas R1 (reporte FastQC)"),
+    x = "Posición en la lectura (pb)",
+    y = expression(bold("Calidad media Phred (") * bolditalic("Q") * bold(")"))
+  ) +
+  tema_publicacion
 
-ggsave("figura1_calidad_por_base.png", p1, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura1_calidad_por_base.png", p1, width = 9, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 1 muestra la calidad media por base de las 2,000 lecturas
@@ -468,17 +501,26 @@ ggsave("figura1_calidad_por_base.png", p1, width = 9, height = 5, dpi = 300, bg 
 # 11. Figura 2 — Calidad por base antes y después de limpiar
 # --------------------------------------------------------------------------
 p2 <- ggplot(calidad_antes_despues, aes(x = posicion)) +
-  geom_line(aes(y = media_antes, color = "Antes"), linewidth = 1) +
-  geom_line(aes(y = media_despues, color = "Después"), linewidth = 1) +
+  geom_hline(yintercept = 30, linetype = "dashed", color = eva_violeta, linewidth = 0.65) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = eva_naranja, linewidth = 0.65) +
+  geom_line(aes(y = media_antes, color = "Antes"), linewidth = 1.05) +
+  geom_line(aes(y = media_despues, color = "Después"), linewidth = 1.05) +
+  annotate("text", x = 97, y = 30.8, label = "Q30", size = 3.5, hjust = 1,
+           fontface = "bold", color = eva_violeta) +
+  annotate("text", x = 97, y = 20.8, label = "Q20", size = 3.5, hjust = 1,
+           fontface = "bold", color = eva_naranja) +
   scale_color_manual(values = c("Antes" = col_antes, "Después" = col_despues),
-                     name = NULL) +
-  geom_hline(yintercept = 30, linetype = "dashed", color = "grey40") +
-  geom_hline(yintercept = 20, linetype = "dashed", color = "grey40") +
-  labs(x = "Posición en la lectura (pb)", y = "Calidad media Phred") +
-  tema_fig +
-  theme(legend.position = "bottom")
+                     name = "Etapa") +
+  scale_y_continuous(limits = c(18, 40), expand = expansion(mult = c(0.02, 0.04))) +
+  labs(
+    title = "Calidad media por base antes y después de la limpieza",
+    subtitle = expression("Reglas de Trim Galore (" * italic("Q") * " >= 20, longitud mínima 36 pb) en SRR315382"),
+    x = "Posición en la lectura (pb)",
+    y = expression(bold("Calidad media Phred (") * bolditalic("Q") * bold(")"))
+  ) +
+  tema_publicacion
 
-ggsave("figura2_calidad_antes_despues.png", p2, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura2_calidad_antes_despues.png", p2, width = 9, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 2 compara la calidad media por base antes y después de
@@ -506,15 +548,25 @@ ggsave("figura2_calidad_antes_despues.png", p2, width = 9, height = 5, dpi = 300
 # genoma de referencia, 64 por ciento.
 gc_medio <- mean(gc_por_lectura)
 p3 <- ggplot(gc_lectura, aes(x = gc_pct, y = lecturas)) +
-  geom_col(fill = col_antes) +
-  geom_vline(xintercept = 64, linetype = "dashed", color = "grey40") +
-  geom_vline(xintercept = gc_medio, color = col_despues, linewidth = 1) +
-  annotate("text", x = 64, y = max(gc_lectura$lecturas) * 0.95,
-           label = "GC del genoma: 64%", size = 3.5, hjust = 1.05) +
-  labs(x = "Contenido de GC por lectura (%)", y = "Lecturas") +
-  tema_fig
+  geom_col(fill = eva_purpura, color = eva_tinta, linewidth = 0.25, width = 0.85) +
+  geom_vline(xintercept = 64, linetype = "dashed", color = eva_tinta, linewidth = 0.7) +
+  geom_vline(xintercept = gc_medio, color = eva_magenta, linewidth = 0.95) +
+  annotate("text", x = 66.0, y = max(gc_lectura$lecturas) * 1.05,
+           label = "GC del genoma: 64.0%", size = 3.5, hjust = 0,
+           fontface = "bold", color = eva_tinta) +
+  annotate("text", x = 62.0, y = max(gc_lectura$lecturas) * 1.05,
+           label = sprintf("GC medio: %.1f%%", gc_medio), size = 3.5, hjust = 1,
+           fontface = "bold", color = eva_magenta) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.16))) +
+  labs(
+    title = expression(bold("Contenido de GC por lectura (") * bolditalic("M. abscessus") * bold(")")),
+    subtitle = expression("Distribución de FastQC sobre " * italic("n") * " = 2,000 lecturas R1 (SRR315382)"),
+    x = "Contenido de GC por lectura (%)",
+    y = "Lecturas"
+  ) +
+  tema_publicacion
 
-ggsave("figura3_contenido_gc.png", p3, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura3_contenido_gc.png", p3, width = 9, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 3 muestra cuántas lecturas tienen cada porcentaje de GC,
@@ -537,15 +589,20 @@ ggsave("figura3_contenido_gc.png", p3, width = 9, height = 5, dpi = 300, bg = "w
 # --------------------------------------------------------------------------
 longitudes_trim <- data.frame(longitud = longitud_despues)
 p4 <- ggplot(longitudes_trim, aes(x = longitud)) +
-  geom_histogram(binwidth = 5, fill = col_despues, color = "white") +
-  geom_vline(xintercept = 99, linetype = "dashed", color = "grey40") +
-  annotate("text", x = 97, y = 1600, label = "Longitud original: 99 pb",
-           size = 3.5, hjust = 1) +
-  labs(x = "Longitud de la lectura después de limpiar (pb)",
-       y = "Lecturas") +
-  tema_fig
+  geom_histogram(binwidth = 5, fill = eva_purpura, color = eva_tinta, linewidth = 0.35) +
+  geom_vline(xintercept = 99, linetype = "dashed", color = eva_magenta, linewidth = 0.8) +
+  annotate("text", x = 97.5, y = Inf, label = "Longitud original: 99 pb",
+           size = 3.5, hjust = 1, vjust = 1.8, fontface = "bold", color = eva_magenta) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = "Longitud de las lecturas después de limpiar",
+    subtitle = bquote("Lecturas conservadas (" * italic("n") * " = " * .(comma(sum(conservadas))) * ") tras recorte de adaptador y calidad (Trim Galore)"),
+    x = "Longitud de la lectura después de limpiar (pb)",
+    y = "Lecturas"
+  ) +
+  tema_publicacion
 
-ggsave("figura4_longitud_despues.png", p4, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave("figura4_longitud_despues.png", p4, width = 9, height = 5.2, dpi = 300, bg = "white")
 
 # Interpretación
 # La Figura 4 muestra la longitud de las 1,991 lecturas que quedan
